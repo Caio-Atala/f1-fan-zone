@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lewis Hamilton - Formula 1 Fan Page</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Lewis Hamilton</h1>
+    <p>British 7-time Formula 1 World Champion</p>
+  </header>
+
+  <main class="profile">
+    <img src="imagem/lw.jpeg" alt="Lewis Hamilton">
+    <img src="imagem/Ferrari-Logo.png" alt="Ferrari Logo"class="team-logo">
+
+    <div class="info">
+      <p><strong>Nationality:</strong> United Kingdom 🇬🇧</p>
+      <p><strong>Age:</strong> 39 (born January 7, 1985)</p>
+      <p><strong>Teams:</strong> McLaren, Mercedes</p>
+      <p><strong>Career Summary:</strong> Lewis Hamilton is widely regarded as one of the greatest drivers in F1 history. He made his debut in 2007 and won his first championship in 2008. He tied Michael Schumacher’s record with 7 world titles.</p>
+      <p><strong>Races:</strong> 332</p>
+      <p><strong>Podiums:</strong> 197</p>
+      <p><strong>Total Points:</strong> 4,600+</p>
+      <p><strong>Favorite Track:</strong> Silverstone 🇬🇧</p>
+
+      <h2>Career Timeline</h2>
+<ul class="timeline">
+  <li><span class="year">2007</span> – F1 debut with McLaren</li>
+  <li><span class="year">2008</span> – Wins first World Championship</li>
+  <li><span class="year">2013</span> – Joins Mercedes</li>
+  <li><span class="year">2014–2020</span> – Wins six more World Championships</li>
+  <li><span class="year">2021–2024</span> – Continues racing with Mercedes</li>
+  <li><span class="year">2025</span> – Joins  Ferrari</li>
+</ul>
+<h2>Performance Charts</h2>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('ham-points')">Points</button>
+  <button class="tab-btn" onclick="showTab('ham-wins')">Wins</button>
+  <button class="tab-btn" onclick="showTab('ham-podiums')">Podiums</button>
+</div>
+
+<div id="ham-points" class="tab-content active">
+  <canvas id="hamPointsChart"></canvas>
+</div>
+<div id="ham-wins" class="tab-content">
+  <canvas id="hamWinsChart"></canvas>
+</div>
+<div id="ham-podiums" class="tab-content">
+  <canvas id="hamPodiumsChart"></canvas>
+</div>
+<section class="stat-cards mercedes">
+  <div class="card">
+    <i class="fas fa-star"></i>
+    <h3>Points</h3>
+    <p>234</p>
+  </div>
+  <div class="card">
+    <i class="fas fa-trophy"></i>
+    <h3>Wins</h3>
+    <p>103</p>
+  </div>
+  <div class="card">
+    <i class="fas fa-medal"></i>
+    <h3>Podiums</h3>
+    <p>197</p>
+  </div>
+  <div class="card">
+    <i class="fas fa-flag-checkered"></i>
+    <h3>Team</h3>
+    <p>Ferrari</p>
+  </div>
+</section>
+
+<section class="favorite-track">
+  <h2><i class="fas fa-map-marker-alt"></i> Favorite Track: Silverstone Circuit</h2>
+  <div class="track-info">
+    <img src="imagem/sil.png" alt="Silverstone Circuit">
+    <div class="track-details">
+      <p><strong>Location:</strong> Silverstone, United Kingdom</p>
+      <p><strong>Length:</strong> 5.891 km</p>
+      <p><strong>Laps:</strong> 52</p>
+      <p><strong>Lap Record:</strong> 1:27.097 (Verstappen, 2020)</p>
+      <p><strong>About:</strong> The birthplace of Formula 1. Silverstone is a high-speed track with sweeping corners and a rich racing history. It's also Lewis Hamilton's home GP, where he holds the record for most wins.</p>
+    </div>
+  </div>
+</section>
+
+
+
+    <a class="back-btn" href="index.html">← Back to Drivers</a>
+  </main>
+
+  <footer>
+    <p>Made by a Formula 1 fan ❤️</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+       function showTab(id) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelector(`[onclick="showTab('${id}')"]`).classList.add('active');
+    }
+  
+    new Chart(document.getElementById('hamPointsChart'), {
+      type: 'line',
+      data: {
+        labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+        datasets: [{
+          label: 'Points',
+          data: [408, 413, 347, 387, 240, 234],
+          borderColor: '#e10600',
+          backgroundColor: 'rgba(231, 76, 60, 0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  
+    new Chart(document.getElementById('hamWinsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2018', '2019', '2020', '2021'],
+        datasets: [{
+          label: 'Wins',
+          data: [11, 11, 11, 8],
+          backgroundColor: '#e10600'
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  
+    new Chart(document.getElementById('hamPodiumsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+        datasets: [{
+          label: 'Podiums',
+          data: [17, 17, 14, 17, 9, 6],
+          backgroundColor: '#e10600'
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fernando Alonso - Formula 1 Fan Page</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Fernando Alonso</h1>
+    <p>Spanish legend and two-time world champion</p>
+  </header>
+
+  <main class="profile">
+    <img src="imagem/fl.jpg" alt="Fernando Alonso">
+    <img src="imagem/as-logo.jpg" alt="Aston MartinLogo"class="team-logo">
+
+    <div class="info">
+      <p><strong>Nationality:</strong> Spain 🇪🇸</p>
+      <p><strong>Age:</strong> 43 (born July 29, 1981)</p>
+      <p><strong>Teams:</strong> Minardi, Renault, McLaren, Ferrari, Alpine, Aston Martin</p>
+      <p><strong>Career Summary:</strong> Alonso is known for his incredible racecraft and intelligence. He won back-to-back championships in 2005 and 2006 and returned to F1 after a short break.</p>
+      <p><strong>Races:</strong> 380+</p>
+      <p><strong>Podiums:</strong> 106+</p>
+      <p><strong>Total Points:</strong> 2,300+</p>
+      <p><strong>Favorite Track:</strong> Suzuka 🇯🇵</p>
+
+      <h2>Career Timeline</h2>
+<ul class="timeline">
+  <li><span class="year">2001</span> – Debuts with Minardi</li>
+  <li><span class="year">2003–2006</span> – Races with Renault, wins two World Championships</li>
+  <li><span class="year">2007</span> – Moves to McLaren</li>
+  <li><span class="year">2010–2014</span> – Drives for Ferrari</li>
+  <li><span class="year">2015–2018</span> – Returns to McLaren</li>
+  <li><span class="year">2021</span> – Returns to F1 with Alpine</li>
+  <li><span class="year">2023–2024</span> – Joins Aston Martin</li>
+</ul>
+<h2>Performance Charts</h2>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('alo-points')">Points</button>
+  <button class="tab-btn" onclick="showTab('alo-wins')">Wins</button>
+  <button class="tab-btn" onclick="showTab('alo-podiums')">Podiums</button>
+</div>
+
+<div id="alo-points" class="tab-content active">
+  <canvas id="aloPointsChart"></canvas>
+</div>
+<div id="alo-wins" class="tab-content">
+  <canvas id="aloWinsChart"></canvas>
+</div>
+<div id="alo-podiums" class="tab-content">
+  <canvas id="aloPodiumsChart"></canvas>
+</div>
+
+<section class="stat-cards astonmartin">
+    <div class="card">
+      <i class="fas fa-star"></i>
+      <h3>Points</h3>
+      <p>206</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-trophy"></i>
+      <h3>Wins</h3>
+      <p>32</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-medal"></i>
+      <h3>Podiums</h3>
+      <p>106</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-flag-checkered"></i>
+      <h3>Team</h3>
+      <p>Aston Martin</p>
+    </div>
+  </section>
+
+  <section class="favorite-track">
+    <h2><i class="fas fa-map-marker-alt"></i> Favorite Track: Suzuka Circuit</h2>
+    <div class="track-info">
+      <img src="imagem/Japan.png" alt="Suzuka Circuit">
+      <div class="track-details">
+        <p><strong>Location:</strong> Suzuka, Japan</p>
+        <p><strong>Length:</strong> 5.807 km</p>
+        <p><strong>Laps:</strong> 53</p>
+        <p><strong>Lap Record:</strong> 1:30.983 (Hamilton, 2019)</p>
+        <p><strong>About:</strong> Known for its figure-eight layout and demanding corners like the "S Curves" and 130R, Suzuka is a technical and thrilling track loved by purist drivers like Alonso.</p>
+      </div>
+    </div>
+  </section>
+  
+
+    <a class="back-btn" href="index.html">← Back to Drivers</a>
+  </main>
+
+  <footer>
+    <p>Made by a Formula 1 fan ❤️</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelector(`[onclick="showTab('${id}')"]`).classList.add('active');
+    }
+  
+    new Chart(document.getElementById('aloPointsChart'), {
+      type: 'line',
+      data: {
+        labels: ['2005', '2006', '2012', '2013', '2023'],
+        datasets: [{
+          label: 'Points',
+          data: [133, 134, 278, 242, 206],
+          borderColor: '#27ae60',
+          backgroundColor: 'rgba(46,204,113,0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  
+    new Chart(document.getElementById('aloWinsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2005', '2006', '2010'],
+        datasets: [{
+          label: 'Wins',
+          data: [7, 7, 5],
+          backgroundColor: '#27ae60'
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  
+    new Chart(document.getElementById('aloPodiumsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2005', '2006', '2012', '2023'],
+        datasets: [{
+          label: 'Podiums',
+          data: [15, 14, 13, 8],
+          backgroundColor: '#27ae60'
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  </script>
+  
+</body>
+</html>

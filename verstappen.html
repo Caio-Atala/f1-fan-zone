@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Max Verstappen - Formula 1 Fan Page</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Max Verstappen</h1>
+    <p>Dutch 3-time World Champion and Red Bull Racing's superstar</p>
+  </header>
+
+  <main class="profile">
+    <img src="imagem/mv.jpg" alt="Max Verstappen">
+    <img src="imagem/rb-logo.jpg" alt="Red Bull Racing Logo" class="team-logo" />
+
+    <div class="info">
+      <p><strong>Nationality:</strong> Netherlands 🇳🇱</p>
+      <p><strong>Age:</strong> 27 (born September 30, 1997)</p>
+      <p><strong>Teams:</strong> Toro Rosso, Red Bull Racing</p>
+      <p><strong>Career Summary:</strong> Max made his F1 debut in 2015 at just 17 years old. He became the youngest GP winner in history and has since dominated the grid with multiple championships.</p>
+      <p><strong>Races:</strong> 190+</p>
+      <p><strong>Podiums:</strong> 100+</p>
+      <p><strong>Total Points:</strong> 2,800+</p>
+      <p><strong>Favorite Track:</strong> Spa-Francorchamps 🇧🇪</p>
+
+      <h2>Career Timeline</h2>
+<ul class="timeline">
+  <li><span class="year">2015</span> – Debut with Toro Rosso</li>
+  <li><span class="year">2016</span> – Promoted to Red Bull Racing</li>
+  <li><span class="year">2021</span> – Wins first World Championship</li>
+  <li><span class="year">2022–2024</span> – Continues dominance with Red Bull</li>
+</ul>
+<h2>Performance Charts</h2>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('points')">Points</button>
+  <button class="tab-btn" onclick="showTab('wins')">Wins</button>
+  <button class="tab-btn" onclick="showTab('podiums')">Podiums</button>
+</div>
+
+<div id="points" class="tab-content active">
+  <canvas id="pointsChart"></canvas>
+</div>
+<div id="wins" class="tab-content">
+  <canvas id="winsChart"></canvas>
+</div>
+<div id="podiums" class="tab-content">
+  <canvas id="podiumsChart"></canvas>
+</div>
+
+<section class="stat-cards redbull">
+    <div class="card">
+      <i class="fas fa-star"></i>
+      <h3>Points</h3>
+      <p>575</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-trophy"></i>
+      <h3>Wins</h3>
+      <p>19</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-medal"></i>
+      <h3>Podiums</h3>
+      <p>21</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-flag-checkered"></i>
+      <h3>Team</h3>
+      <p>Red Bull</p>
+    </div>
+  </section>
+
+  <section class="favorite-track">
+    <h2><i class="fas fa-map-marker-alt"></i> Favorite Track: Circuit de Spa-Francorchamps</h2>
+    <div class="track-info">
+      <img src="imagem/spa.avif" alt="Spa-Francorchamps Circuit">
+      <div class="track-details">
+        <p><strong>Location:</strong> Stavelot, Belgium</p>
+        <p><strong>Length:</strong> 7.004 km</p>
+        <p><strong>Laps:</strong> 44</p>
+        <p><strong>Lap Record:</strong> 1:46.286 (Valtteri Bottas, 2018)</p>
+        <p><strong>About:</strong> One of the most historic and thrilling tracks in Formula 1. Famous for corners like Eau Rouge and Blanchimont.</p>
+      </div>
+    </div>
+  </section>
+  
+  
+    <a class="back-btn" href="index.html">← Back to Drivers</a>
+  </main>
+
+  <footer>
+    <p>Made by a Formula 1 fan ❤️</p>
+  </footer>
+  
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelector(`[onclick="showTab('${id}')"]`).classList.add('active');
+    }
+  
+    // Chart 1: Points
+    new Chart(document.getElementById('pointsChart'), {
+      type: 'line',
+      data: {
+        labels: ['2019', '2020', '2021', '2022', '2023'],
+        datasets: [{
+          label: 'Points',
+          data: [278, 214, 395, 454, 575],
+          backgroundColor: 'rgba(52,152,219,0.2)',
+          borderColor: '#000fe1',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  
+    // Chart 2: Wins
+    new Chart(document.getElementById('winsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2019', '2020', '2021', '2022', '2023'],
+        datasets: [{
+          label: 'Wins',
+          data: [3, 2, 10, 15, 19],
+          backgroundColor: '#000fe1'
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  
+    // Chart 3: Podiums
+    new Chart(document.getElementById('podiumsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2019', '2020', '2021', '2022', '2023'],
+        datasets: [{
+          label: 'Podiums',
+          data: [9, 11, 18, 17, 21],
+          backgroundColor: '#000fe1'
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  </script>
+  
+</body>
+</html>
